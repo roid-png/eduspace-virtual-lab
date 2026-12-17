@@ -114,7 +114,7 @@ export function computeAnatomyResult(params: AnatomyParams): ComputedModuleResul
       activeTooltipText: exp.activeStructure.name,
     },
     summaryInputText: `${exp.organLabel} · ${exp.activeSubModeLabel}${params.focusOrgan === 'semua' && exp.separatedCount > 0 ? ` (${exp.separatedCount} organ terpisah)` : ''}`,
-    summaryOutputText: `${exp.activeStructure.name} — ${exp.activeStructure.functionSummary}`,
+    summaryOutputText: `${exp.activeStructure.name}: ${exp.activeStructure.functionSummary}`,
     rawNumbers: {
       inspectionMode: params.inspectionMode,
       focusOrgan: exp.organLabel,

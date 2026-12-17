@@ -369,8 +369,8 @@ export function AnimatedPhysicsChartSvg({
             </span>
           </span>
           {series.secondaryLabel && scanSecondaryY !== null && (
-            <span className="flex items-center gap-1.5 font-code text-[#B25E18]">
-              <span className="h-2 w-2 rounded-full bg-[#B25E18]" />
+            <span className="flex items-center gap-1.5 font-code text-[#92400E]">
+              <span className="h-2 w-2 rounded-full bg-[#92400E]" />
               <span>
                 {series.secondaryLabel}: {scanSecondaryY.toFixed(1)} N
               </span>

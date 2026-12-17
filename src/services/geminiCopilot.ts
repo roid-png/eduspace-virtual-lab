@@ -89,7 +89,7 @@ function extractReadableError(err: unknown): string {
       return 'API key tidak valid';
     }
     if (msg.includes('503') || msg.toLowerCase().includes('high demand') || msg.toLowerCase().includes('unavailable')) {
-      return 'Server Gemini sedang padat (503) — coba kirim ulang sebentar';
+      return 'Server Gemini sedang padat (503), coba kirim ulang sebentar';
     }
     if (msg.includes('429') || msg.toLowerCase().includes('quota')) {
       return 'Kuota API habis (429)';
@@ -372,8 +372,8 @@ KONTEKS EKSPLORASI ANATOMI SAAT INI:
 - Tampilan / Mode 3D: ${anatomyExp.activeSubModeLabel}
 - Organ Fokus: ${anatomyExp.organLabel}
 - Komponen Terpilih: ${anatomyExp.activeStructure.name} (${anatomyExp.activeStructure.latinName ?? '-'})
-- Letak & Fungsi: ${anatomyExp.activeStructure.location} — ${anatomyExp.activeStructure.functionSummary}
-- Langkah Guided Task Aktif: Langkah ${ctx.guidedStep}/4 (${stepInfo?.shortLabel ?? ''}) — ${stepInfo?.instruction ?? ''}
+- Letak & Fungsi: ${anatomyExp.activeStructure.location}. ${anatomyExp.activeStructure.functionSummary}
+- Langkah Guided Task Aktif: Langkah ${ctx.guidedStep}/4 (${stepInfo?.shortLabel ?? ''}): ${stepInfo?.instruction ?? ''}
 - Jumlah Observasi Tercatat di Lembar Kerja: ${ctx.recordedCount}`
     : isPlantCell && cellObs
       ? `Kamu adalah Asisten Cerdas Laboratorium Virtual EDUSPACE khusus modul Biologi Sel Tumbuhan untuk siswa Sekolah Menengah Atas (Kurikulum Merdeka) dalam bahasa Indonesia.
@@ -386,9 +386,9 @@ KONTEKS PENGAMATAN SEL TUMBUHAN SAAT INI:
 - Organel Fokus 3D: ${cellObs.organelle.name} (${cellObs.organelle.latinName})
 - Letak & Struktur: ${cellObs.organelle.location}. ${cellObs.organelle.structureDetail}
 - Fungsi Utama: ${cellObs.organelle.mainFunction}
-- Kondisi Pencahayaan Aktif: ${cellObs.conditionLabel} — ${lightCompare.overallEffect}
+- Kondisi Pencahayaan Aktif: ${cellObs.conditionLabel} (${lightCompare.overallEffect})
 - Respon Organel Fokus pada Kondisi Aktif: ${cellObs.activeOrganelleResponse}
-- Langkah Guided Task Aktif: Langkah ${ctx.guidedStep}/4 (${stepInfo?.shortLabel ?? ''}) — ${stepInfo?.instruction ?? ''}
+- Langkah Guided Task Aktif: Langkah ${ctx.guidedStep}/4 (${stepInfo?.shortLabel ?? ''}): ${stepInfo?.instruction ?? ''}
 - Jumlah Observasi Tercatat: ${ctx.recordedCount}`
     : ctx.moduleId === 'math-geometry3d' && ctx.geometryParams
       ? `Kamu adalah Asisten Cerdas Laboratorium Virtual EDUSPACE untuk Matematika Sekolah Menengah Atas Kurikulum Merdeka (Transformasi Geometri & Lingkaran).
@@ -420,7 +420,7 @@ KONTEKS SIMULASI SAAT INI:
         ? `\n- Detail Rangkaian Listrik: Mode = ${getModeLabel(ctx.circuitParams.mode)}, Saklar = ${ctx.circuitParams.hasSwitch ? (ctx.circuitParams.switchClosed ? 'Terpasang & ON (Tertutup)' : 'Terpasang & OFF (Terbuka)') : 'Tidak Dipasang'}, Lampu = ${ctx.circuitParams.hasLamp ? `${LAMP_SPECS[ctx.circuitParams.lampType].label} di ${ctx.circuitParams.lampPlacement}` : 'Tidak Dipasang'}, I1/I2/I3 = ${calculateCircuitPhysics(ctx.circuitParams).i1.toFixed(2)}/${calculateCircuitPhysics(ctx.circuitParams).i2.toFixed(2)}/${calculateCircuitPhysics(ctx.circuitParams).i3.toFixed(2)} A.`
         : ''
     }
-- Langkah Guided Task Aktif: Langkah ${ctx.guidedStep}/4 (${stepInfo?.shortLabel ?? ''}) — ${stepInfo?.instruction ?? ''}
+- Langkah Guided Task Aktif: Langkah ${ctx.guidedStep}/4 (${stepInfo?.shortLabel ?? ''}): ${stepInfo?.instruction ?? ''}
 - Jumlah Data Tercatat di Lembar Kerja: ${ctx.recordedCount}`;
 
   // Susun riwayat percakapan terakhir (maks 6 pesan) agar tanya-jawab berlanjut kontekstual

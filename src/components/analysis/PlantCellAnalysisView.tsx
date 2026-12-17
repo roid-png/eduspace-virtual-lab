@@ -50,17 +50,17 @@ export function PlantCellAnalysisView({
   const dynamicQuickActions = useMemo(() => {
     if (params.focusOrganelle === 'semua') {
       return [
-        '🌿 Ciri khas utama Sel Tumbuhan',
-        '☀️ Efek terkena cahaya vs gelap pada sel',
-        '🔋 Peran Kloroplas & Mitokondria bersama',
-        '📝 Uji pemahaman organel sel tumbuhan',
+        'Ciri khas utama Sel Tumbuhan',
+        'Efek terkena cahaya vs gelap pada sel',
+        'Peran Kloroplas & Mitokondria bersama',
+        'Uji pemahaman organel sel tumbuhan',
       ];
     }
     return [
-      `🔍 Detail struktur & fungsi ${activeOrg.shortLabel}`,
-      `☀️ Pengaruh cahaya (${isLight ? 'Terang' : 'Gelap'}) pada ${activeOrg.shortLabel}`,
-      '🔗 Hubungan antar-organel di sel tumbuhan',
-      '📝 Beri kuis singkat tentang sel tumbuhan',
+      `Detail struktur & fungsi ${activeOrg.shortLabel}`,
+      `Pengaruh cahaya (${isLight ? 'Terang' : 'Gelap'}) pada ${activeOrg.shortLabel}`,
+      'Hubungan antar-organel di sel tumbuhan',
+      'Beri kuis singkat tentang sel tumbuhan',
     ];
   }, [params.focusOrganelle, activeOrg.shortLabel, isLight]);
 
@@ -68,20 +68,20 @@ export function PlantCellAnalysisView({
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-6 sm:px-6 lg:px-8">
       {/* Top Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="tactile-inset flex items-center gap-2 rounded-full px-3.5 py-1.5 font-code text-xs text-[#5C6064]">
+        <div className="tactile-inset flex items-center gap-2 rounded-lg px-3.5 py-1.5 font-code text-xs text-[#5C6064]">
           <span>Lab 3D</span>
           <span className="opacity-40">/</span>
           <span className="font-semibold text-[#0E5A63]">
-            Pengamatan Organel Sel Tumbuhan &amp; Asisten Cerdas
+            Pengamatan Organel Sel Tumbuhan &amp; Asisten Praktikum
           </span>
         </div>
 
         <button
           type="button"
           onClick={onBackToWorkspace}
-          className="tactile-raised tactile-raised-interactive inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#0E5A63]"
+          className="tactile-raised tactile-raised-interactive inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#0E5A63]"
         >
-          <ArrowLeft className="h-4 w-4" strokeWidth={2} />
+          <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           <span>Kembali ke Model 3D</span>
         </button>
       </div>
@@ -203,7 +203,7 @@ export function PlantCellAnalysisView({
                     }`}
                   >
                     <div className="mb-1 flex items-center gap-1.5 font-bold text-[#23272A]">
-                      <Sun className="h-3.5 w-3.5 text-[#B86B2B]" strokeWidth={2.2} />
+                      <Sun className="h-3.5 w-3.5 text-[#92400E]" strokeWidth={2.2} aria-hidden="true" />
                       <span>Saat Terkena Cahaya</span>
                     </div>
                     <p>{activeOrg.lightResponse}</p>
@@ -317,7 +317,7 @@ export function PlantCellAnalysisView({
           onSendMessage={onSendMessage}
           isAnatomy
           quickActionsOverride={dynamicQuickActions}
-          placeholder="Tanya Asisten Cerdas tentang nukleus, kloroplas, vakuola, efek cahaya gelap/terang, atau bagian sel lain..."
+          placeholder="Tanya Asisten Praktikum tentang nukleus, kloroplas, vakuola, efek cahaya gelap/terang, atau bagian sel lain..."
           className="min-h-[420px] w-full lg:min-h-[600px] lg:w-[52%]"
         />
       </div>

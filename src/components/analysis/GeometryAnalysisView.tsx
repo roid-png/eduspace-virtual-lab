@@ -58,7 +58,7 @@ export function GeometryAnalysisView({
           <span>Lab 3D</span>
           <span className="opacity-40">/</span>
           <span className="font-semibold text-[#0E5A63]">
-            Detailing Rumus Geometri &amp; Asisten Cerdas
+            Detailing Rumus Geometri &amp; Asisten Praktikum
           </span>
         </div>
 
@@ -367,7 +367,7 @@ export function GeometryAnalysisView({
         isCopilotLoading={isCopilotLoading}
         hasGeminiKey={hasGeminiKey}
         onSendMessage={onSendMessage}
-        placeholder="Tanya Asisten Cerdas tentang matriks transformasi, determinan luas, busur, sudut keliling, atau garis singgung..."
+        placeholder="Tanya Asisten Praktikum tentang matriks transformasi, determinan luas, busur, sudut keliling, atau garis singgung..."
         className="min-h-[400px] w-full lg:min-h-[440px]"
       />
     </div>

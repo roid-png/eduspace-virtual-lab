@@ -38,12 +38,9 @@ export function PlantCellBottomPanel({
       {/* Kiri: Identitas Organel & Pemilih Cepat Auto-Zoom */}
       <div className="flex w-full flex-col justify-between gap-3 lg:w-[46%]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#0E5A63]" />
-            <span className="text-xs font-semibold tracking-wider text-[#5C6064] uppercase">
-              Penjelasan Singkat Sel Tumbuhan
-            </span>
-          </div>
+          <span className="text-xs font-semibold text-[#5C6064]">
+            Penjelasan Singkat Sel Tumbuhan
+          </span>
           <span className="tactile-inset rounded-lg px-2.5 py-0.5 font-code text-[11px] font-semibold text-[#0E5A63]">
             {org.category}
           </span>
@@ -97,9 +94,9 @@ export function PlantCellBottomPanel({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             {isLight ? (
-              <Sun className="h-3.5 w-3.5 text-[#B86B2B]" strokeWidth={2.2} />
+              <Sun className="h-3.5 w-3.5 text-[#92400E]" strokeWidth={2.2} aria-hidden="true" />
             ) : (
-              <Moon className="h-3.5 w-3.5 text-[#0E5A63]" strokeWidth={2.2} />
+              <Moon className="h-3.5 w-3.5 text-[#0E5A63]" strokeWidth={2.2} aria-hidden="true" />
             )}
             <span className="text-xs font-semibold tracking-wider text-[#23272A] uppercase">
               Fungsi &amp; Pengaruh Cahaya ({isLight ? 'Terang' : 'Gelap'})

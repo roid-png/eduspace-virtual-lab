@@ -336,7 +336,7 @@ export function buildCircuitAnalysisDetails(params: CircuitParams): {
     : `P_{\\text{tot}} = V\\cdot I_{\\text{tot}} = ${c.powerTotal.toFixed(2)}\\,\\text{W}`;
   const step4Explain = params.hasLamp
     ? c.isCircuitClosed
-      ? `Lampu (${LAMP_SPECS[params.lampType].shortLabel} di ${params.lampPlacement === 'utama' ? 'Jalur Utama' : 'Cabang R₂'}) menyerap daya ${c.powerLamp.toFixed(2)} W — makin besar daya yang diterima, makin terang pijar lampu di simulasi 3D.`
+      ? `Lampu (${LAMP_SPECS[params.lampType].shortLabel} di ${params.lampPlacement === 'utama' ? 'Jalur Utama' : 'Cabang R₂'}) menyerap daya ${c.powerLamp.toFixed(2)} W; makin besar daya yang diterima, makin terang pijar lampu di simulasi 3D.`
       : 'Lampu terpasang di papan rangkaian, tetapi padam total karena saklar terbuka.'
     : 'Lampu sedang dilepas dari rangkaian sehingga seluruh energi listrik disalurkan sebagai disipasi daya pada resistor.';
 
@@ -548,7 +548,7 @@ export function buildCircuitAnalysisDetails(params: CircuitParams): {
       title: `Kurva Hukum Ohm: Arus (I) vs Tegangan (V) [${modeLabel}]`,
       subtitle: c.isCircuitClosed
         ? `Gradien garis lurus = 1 / R_tot = ${(1 / c.rTotal).toFixed(3)} S`
-        : 'Saklar dalam keadaan terbuka (OFF) — arus tetap 0 A',
+        : 'Saklar dalam keadaan terbuka (OFF), arus tetap 0 A',
       xLabel: 'Tegangan V (Volt)',
       yLabel: 'Arus I (Ampere)',
       primaryLabel: 'I_tot (A)',

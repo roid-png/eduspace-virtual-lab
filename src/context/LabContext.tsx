@@ -627,12 +627,12 @@ export function LabProvider({ children }: { children: ReactNode }) {
           role: 'assistant',
           text:
             activeModuleId === 'biology-anatomy'
-              ? `Halo! Saya Asisten Cerdas untuk modul ${mod.title}. ${computedResult.copilotInsight} Tanyakan tentang struktur ruang jantung, katup, percabangan bronkus, atau gangguan sistem kardiorespirasi.`
+              ? `Halo! Saya Asisten Praktikum untuk modul ${mod.title}. ${computedResult.copilotInsight} Tanyakan tentang struktur ruang jantung, katup, percabangan bronkus, atau gangguan sistem kardiorespirasi.`
               : activeModuleId === 'biology-cell'
-                ? `Halo! Saya Asisten Cerdas khusus ${mod.title}. ${computedResult.copilotInsight} Tanyakan tentang struktur dan fungsi organel yang sedang kamu amati (Nukleus, Kloroplas, Vakuola, Mitokondria, RE, Badan Golgi, Plasmodesmata) maupun perbedaan saat sel terkena cahaya dan gelap!`
+                ? `Halo! Saya Asisten Praktikum khusus ${mod.title}. ${computedResult.copilotInsight} Tanyakan tentang struktur dan fungsi organel yang sedang kamu amati (Nukleus, Kloroplas, Vakuola, Mitokondria, RE, Badan Golgi, Plasmodesmata) maupun perbedaan saat sel terkena cahaya dan gelap!`
                 : activeModuleId === 'math-geometry3d'
-                  ? `Halo! Saya Asisten Cerdas untuk modul ${mod.title}. ${computedResult.copilotInsight} Tanyakan mengenai perkalian matriks transformasi 2×2, determinan luas bayangan, panjang busur, sudut keliling, maupun pembuktian garis singgung lingkaran!`
-                  : `Halo! Saya Asisten Cerdas untuk modul ${mod.title}. ${computedResult.copilotInsight}`,
+                  ? `Halo! Saya Asisten Praktikum untuk modul ${mod.title}. ${computedResult.copilotInsight} Tanyakan mengenai perkalian matriks transformasi 2×2, determinan luas bayangan, panjang busur, sudut keliling, maupun pembuktian garis singgung lingkaran!`
+                  : `Halo! Saya Asisten Praktikum untuk modul ${mod.title}. ${computedResult.copilotInsight}`,
           formulaChip: computedResult.primaryEquation,
           timestamp: formatClock(),
           verifiedLabel: 'Konteks Kurikulum Merdeka · SMA',

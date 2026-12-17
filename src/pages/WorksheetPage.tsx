@@ -120,13 +120,13 @@ export function WorksheetPage() {
         <button
           type="button"
           onClick={() => setView('workspace')}
-          className="tactile-raised tactile-raised-interactive min-h-[38px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold text-[#0E5A63]"
+          className="tactile-raised tactile-raised-interactive min-h-[44px] cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold text-[#0E5A63]"
         >
           ← Kembali ke Lab 3D
         </button>
 
-        <div className="tactile-raised flex items-center gap-2 rounded-full px-4 py-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E5A63]" strokeWidth={2} />
+        <div className="tactile-raised flex items-center gap-2 rounded-xl px-4 py-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E5A63]" strokeWidth={2} aria-hidden="true" />
           <span className="text-xs font-medium text-[#23272A] sm:text-sm">
             Real-Time Aktif: {records.length} data praktikum tersimpan
           </span>
@@ -160,12 +160,12 @@ export function WorksheetPage() {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="tactile-raised tactile-raised-interactive inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-[#23272A] sm:px-4"
+                className="tactile-raised tactile-raised-interactive inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#23272A] sm:px-4"
               >
                 {copyState === 'copied' ? (
-                  <Check className="h-4 w-4 text-[#0E5A63]" strokeWidth={2} />
+                  <Check className="h-4 w-4 text-[#0E5A63]" strokeWidth={2} aria-hidden="true" />
                 ) : (
-                  <Copy className="h-4 w-4 text-[#5C6064]" strokeWidth={2} />
+                  <Copy className="h-4 w-4 text-[#5C6064]" strokeWidth={2} aria-hidden="true" />
                 )}
                 <span>
                   {copyState === 'copied'
@@ -183,18 +183,18 @@ export function WorksheetPage() {
             <button
               type="button"
               onClick={handleDownloadTxt}
-              className="tactile-raised tactile-raised-interactive inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-[#23272A] sm:px-4"
+              className="tactile-raised tactile-raised-interactive inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-[#23272A] sm:px-4"
             >
-              <FileText className="h-4 w-4 text-[#5C6064]" strokeWidth={2} />
+              <FileText className="h-4 w-4 text-[#5C6064]" strokeWidth={2} aria-hidden="true" />
               <span>Unduh .txt</span>
             </button>
 
             <button
               type="button"
               onClick={handlePrintPdf}
-              className="tactile-pill-cta inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold sm:px-5"
+              className="tactile-pill-cta inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold sm:px-5"
             >
-              <Download className="h-4 w-4" strokeWidth={2} />
+              <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               <span>Unduh PDF</span>
             </button>
           </div>
@@ -203,8 +203,7 @@ export function WorksheetPage() {
         {/* Status Praktikum Real-Time (Kondisi Simulasi 3D Aktif Saat Ini) */}
         <div className="no-print tactile-inset flex flex-col gap-1.5 rounded-2xl px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#0E5A63]" />
-            <span className="font-code text-[11px] font-semibold text-[#0E5A63] uppercase">
+            <span className="font-code text-xs font-semibold text-[#0E5A63]">
               Pantauan Real-Time Modul Aktif
             </span>
           </div>
@@ -230,7 +229,7 @@ export function WorksheetPage() {
             <button
               type="button"
               onClick={recordCurrentExperiment}
-              className="tactile-pill-cta mt-1 cursor-pointer rounded-full px-5 py-2 text-xs font-semibold"
+              className="tactile-pill-cta mt-1 min-h-[44px] cursor-pointer rounded-full px-5 py-2.5 text-xs font-semibold"
             >
               + Catat Kondisi Simulasi Saat Ini
             </button>
@@ -579,12 +578,12 @@ export function WorksheetPage() {
         </div>
 
         {isNoteVisible ? (
-          <div className="tactile-inset flex flex-col gap-2 rounded-2xl p-4 print:rounded-lg print:border print:border-[#d1d5db] print:bg-white print:p-3">
+          <div className="tactile-inset flex flex-col gap-2 rounded-2xl p-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#0E5A63] print:rounded-lg print:border print:border-[#d1d5db] print:bg-white print:p-3">
             <label
               htmlFor="manual-observation-note"
               className="text-xs font-bold tracking-wider text-[#5C6064] uppercase print:text-[#111827]"
             >
-              Kesimpulan &amp; Catatan Pengamatan Siswa — {mod.shortTitle}
+              Kesimpulan &amp; Catatan Pengamatan Siswa: {mod.shortTitle}
             </label>
             <textarea
               id="manual-observation-note"

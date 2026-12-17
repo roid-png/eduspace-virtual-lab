@@ -20,7 +20,7 @@ export function formatWorksheetText(
   const cfg = moduleId ? WORKSHEET_CONFIG_BY_MODULE[moduleId] : undefined;
 
   const lines: string[] = [
-    'RINGKASAN LAPORAN PRAKTIKUM VIRTUAL — EDUSPACE',
+    'RINGKASAN LAPORAN PRAKTIKUM VIRTUAL - EDUSPACE',
     'Jenjang        : Kurikulum Merdeka / Sekolah Menengah Atas',
     ...(moduleTitle ? [`Modul          : ${moduleTitle}`] : []),
     `Tanggal Ekspor : ${dateStr}`,

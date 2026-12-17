@@ -29,12 +29,9 @@ export function AnatomyBottomPanel({
       {/* Kiri: Identitas Struktur & Pemilih Sub-komponen */}
       <div className="flex w-full flex-col justify-between gap-3 lg:w-[46%]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#0E5A63]" />
-            <span className="text-xs font-semibold tracking-wider text-[#5C6064] uppercase">
-              Penjelasan Komponen Anatomi Real-Time
-            </span>
-          </div>
+          <span className="text-xs font-semibold text-[#5C6064]">
+            Penjelasan Komponen Anatomi Real-Time
+          </span>
           <span className="tactile-inset rounded-lg px-2.5 py-0.5 font-code text-[11px] font-semibold text-[#0E5A63]">
             {exploration.organLabel} · {exploration.activeSubModeLabel}
           </span>
@@ -110,7 +107,7 @@ export function AnatomyBottomPanel({
             onClick={onOpenAnalysis}
             className="flex cursor-pointer items-center gap-1 font-code text-[11px] font-semibold text-[#0E5A63] hover:underline"
           >
-            <span>Buka Alur Sirkulasi &amp; Asisten Cerdas</span>
+            <span>Buka Alur Sirkulasi &amp; Asisten Praktikum</span>
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
           </button>
         </div>

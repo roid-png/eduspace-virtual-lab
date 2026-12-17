@@ -71,7 +71,7 @@ export function CircuitAnalysisView({
           <span>Lab 3D</span>
           <span className="opacity-40">/</span>
           <span className="font-semibold text-[#0E5A63]">
-            Analisis Rangkaian, Rumus &amp; Asisten Cerdas
+            Analisis Rangkaian, Rumus &amp; Asisten Praktikum
           </span>
         </div>
 
@@ -418,7 +418,7 @@ export function CircuitAnalysisView({
         isCopilotLoading={isCopilotLoading}
         hasGeminiKey={hasGeminiKey}
         onSendMessage={onSendMessage}
-        placeholder="Tanya Asisten Cerdas tentang rangkaian campuran, Hukum Ohm, Kirchhoff I & II, efek saklar ON/OFF, atau kecerahan lampu..."
+        placeholder="Tanya Asisten Praktikum tentang rangkaian campuran, Hukum Ohm, Kirchhoff I & II, efek saklar ON/OFF, atau kecerahan lampu..."
         className="min-h-[400px] w-full lg:min-h-[440px]"
       />
     </div>

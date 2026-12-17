@@ -442,7 +442,7 @@ export function InclinedAnalysisView({
         isCopilotLoading={isCopilotLoading}
         hasGeminiKey={hasGeminiKey}
         onSendMessage={onSendMessage}
-        placeholder="Tanya Asisten Cerdas mengenai gaya bidang miring, tinggi h, berat W, gesekan μ, atau Hukum II Newton..."
+        placeholder="Tanya Asisten Praktikum mengenai gaya bidang miring, tinggi h, berat W, gesekan μ, atau Hukum II Newton..."
         className="min-h-[400px] w-full lg:min-h-[440px]"
       />
     </div>

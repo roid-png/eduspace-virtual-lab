@@ -1,4 +1,4 @@
-import { ArrowRight, Box, Microscope, TrendingUp } from 'lucide-react';
+import { Box, Microscope, TrendingUp } from 'lucide-react';
 import { useState } from 'react';
 import { IsometricStage } from '../components/three/IsometricStage';
 import { CellMicroscopeScene } from '../components/three/scenes/CellMicroscopeScene';
@@ -21,19 +21,19 @@ const SHOWCASE_META: Record<
 > = {
   fisika: {
     label: 'Fisika 3D',
-    tag: 'MODUL FISIKA • GERAK PADA BIDANG MIRING',
+    tag: 'Modul Fisika · Gerak pada Bidang Miring',
     badge: '3D Isometrik',
     moduleId: 'physics-inclined',
   },
   biologi: {
     label: 'Biologi 3D',
-    tag: 'MODUL BIOLOGI • STRUKTUR SEL TUMBUHAN',
+    tag: 'Modul Biologi · Struktur Sel Tumbuhan',
     badge: 'Model Organel 3D',
     moduleId: 'biology-cell',
   },
   matematika: {
     label: 'Matematika 3D',
-    tag: 'MODUL MATEMATIKA • TRANSFORMASI GEOMETRI',
+    tag: 'Modul Matematika · Transformasi Geometri',
     badge: 'Matriks 2×2 · 3D',
     moduleId: 'math-geometry3d',
   },
@@ -56,27 +56,21 @@ export function LandingPage() {
       <div className="grid w-full grid-cols-1 items-center gap-y-8 lg:grid-cols-12 lg:gap-x-12">
         {/* Kolom Kiri: Tipografi Utama & CTA */}
         <div className="flex flex-col items-start lg:col-span-6 lg:pr-4">
-          <span className="tactile-inset mb-4 inline-flex flex-wrap items-center gap-2 rounded-full px-3.5 py-1.5 font-code text-[11px] font-medium text-[#0E5A63] sm:text-xs">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#0E5A63]" />
-            <span>Jenjang Sekolah Menengah Atas · Kurikulum Merdeka</span>
-          </span>
-
           <h1 className="hero-title-fluid font-bold tracking-tight text-[#23272A]">
-            LABORATORIUM SAINS DAN MATEMATIKA 3D MODEL
+            Laboratorium Sains dan Matematika 3D
           </h1>
 
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#5C6064] sm:mt-5 sm:text-lg">
-            Pahami konsep Fisika, Biologi, dan Matematika lewat simulasi 3D
-            interaktif yang terintegrasi langsung ke Asisten Cerdas.
+            Pahami konsep Fisika, Biologi, dan Matematika jenjang SMA (Kurikulum Merdeka)
+            lewat simulasi 3D interaktif yang terhubung langsung ke Asisten Praktikum.
           </p>
 
           <button
             type="button"
             onClick={() => setView('catalog')}
-            className="tactile-pill-cta mt-7 inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold sm:mt-8 sm:px-8 sm:py-3.5 sm:text-base"
+            className="tactile-pill-cta mt-7 inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full px-7 py-3 text-sm font-semibold sm:mt-8 sm:px-8 sm:py-3.5 sm:text-base"
           >
-            <span>Mulai Belajar</span>
-            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+            Pilih Modul Praktikum 3D
           </button>
         </div>
 
@@ -97,17 +91,17 @@ export function LandingPage() {
                   {
                     id: 'fisika',
                     label: 'Fisika 3D',
-                    icon: <TrendingUp className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />,
+                    icon: <TrendingUp className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />,
                   },
                   {
                     id: 'biologi',
                     label: 'Biologi 3D',
-                    icon: <Microscope className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />,
+                    icon: <Microscope className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />,
                   },
                   {
                     id: 'matematika',
                     label: 'Matematika 3D',
-                    icon: <Box className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />,
+                    icon: <Box className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />,
                   },
                 ] as const
               ).map((tab) => {
@@ -119,7 +113,7 @@ export function LandingPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleSelectSubject(tab.id)}
-                    className={`flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 py-1.5 text-[11px] font-semibold transition-all sm:text-xs ${
+                    className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-[11px] font-semibold transition-all sm:text-xs ${
                       active
                         ? 'bg-[#0E5A63] text-white shadow-[2px_2px_6px_rgba(14,90,99,0.25)]'
                         : 'text-[#5C6064] hover:text-[#23272A]'
@@ -176,15 +170,15 @@ export function LandingPage() {
             </TactileCard>
 
             <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1">
-              <span className="font-code text-[10px] font-medium tracking-wider text-[#5C6064] uppercase sm:text-[11px]">
+              <span className="font-code text-xs font-medium text-[#5C6064]">
                 {meta.tag}
               </span>
               <button
                 type="button"
                 onClick={() => selectModule(meta.moduleId, true)}
-                className="cursor-pointer font-code text-[11px] font-semibold text-[#0E5A63] hover:underline"
+                className="inline-flex min-h-[44px] cursor-pointer items-center px-2 font-code text-xs font-semibold text-[#0E5A63] hover:underline"
               >
-                {meta.badge} →
+                Buka {meta.badge}
               </button>
             </div>
           </TactileCard>

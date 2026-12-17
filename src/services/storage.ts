@@ -272,7 +272,7 @@ export function loadExploredByModule(): ExploredByModule {
         moduleId: 'biology-anatomy',
         title: item.structureName,
         subtitle: item.organAndMode,
-        summaryLine: `${item.structureName} [${item.organAndMode}] — Letak: ${item.location}. Fungsi: ${item.physiologicalFunction}`,
+        summaryLine: `${item.structureName} [${item.organAndMode}]: Letak: ${item.location}. Fungsi: ${item.physiologicalFunction}`,
         inputSummary: item.organAndMode,
         outputSummary: item.physiologicalFunction,
         formulaText: item.structureName,

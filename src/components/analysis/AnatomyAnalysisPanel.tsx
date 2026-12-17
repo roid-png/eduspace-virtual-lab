@@ -104,8 +104,8 @@ export function AnatomyAnalysisPanel({
                 </div>
 
                 {idx < adaptiveFlow.steps.length - 1 ? (
-                  <div className="flex justify-center text-[#0E5A63]/70">
-                    <ArrowRight className="h-3.5 w-3.5 rotate-90" strokeWidth={2} />
+                  <div className="flex justify-center text-[#0E5A63]" aria-hidden="true">
+                    <ArrowRight className="h-3.5 w-3.5 rotate-90" strokeWidth={2} aria-hidden="true" />
                   </div>
                 ) : null}
               </div>

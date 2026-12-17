@@ -41,12 +41,63 @@
     text-wrap: pretty;
   }
 
-  :where(button, a, [role="button"], [role="radio"], [role="switch"], [role="checkbox"]) {
+  :where(button, a, [role="button"], [role="tab"], [role="radio"], [role="switch"], [role="checkbox"]) {
     touch-action: manipulation;
+  }
+
+  :where(
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    [role="tab"]:not([aria-disabled="true"]),
+    [role="radio"]:not([aria-disabled="true"]),
+    [role="switch"]:not([aria-disabled="true"])
+  ) {
+    cursor: pointer;
+  }
+
+  :where(button:disabled, input:disabled, select:disabled, textarea:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+
+  :where(
+    a[href],
+    button,
+    input,
+    textarea,
+    select,
+    summary,
+    [tabindex]:not([tabindex="-1"]),
+    [role="button"],
+    [role="tab"],
+    [role="radio"],
+    [role="switch"]
+  ):focus-visible {
+    outline: 2px solid #0E5A63;
+    outline-offset: 2px;
   }
 
   * {
     box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -63,7 +114,7 @@
   }
 }
 
-/* Soft Tactile Neumorphism — Pencahayaan kiri-atas 135° tanpa border keras */
+/* Soft Tactile Neumorphism: Pencahayaan kiri-atas 135° tanpa border keras */
 .tactile-raised {
   background-color: #F6F3EC;
   box-shadow:

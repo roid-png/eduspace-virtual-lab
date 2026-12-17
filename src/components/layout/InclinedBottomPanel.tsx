@@ -105,12 +105,9 @@ export function InclinedBottomPanel({
       {/* Kanan: Penjelasan Hukum II Newton & Kondisi Simulasi (Tanpa AI Co-Pilot) */}
       <div className="flex w-full flex-col justify-between gap-3 lg:w-[46%] lg:border-l lg:border-[#5C6064]/15 lg:pl-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#0E5A63]" />
-            <span className="text-xs font-semibold tracking-wider text-[#23272A] uppercase">
-              Hukum II Newton &amp; Penjelasan Simulasi
-            </span>
-          </div>
+          <span className="text-xs font-semibold text-[#23272A]">
+            Hukum II Newton &amp; Penjelasan Simulasi
+          </span>
           <button
             type="button"
             onClick={onOpenAnalysis}

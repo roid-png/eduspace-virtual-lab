@@ -105,20 +105,20 @@ export function AnalysisCopilotPage() {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-6 sm:px-6 lg:px-8">
       {/* Top Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="tactile-inset flex items-center gap-2 rounded-full px-3.5 py-1.5 font-code text-xs text-[#5C6064]">
+        <div className="tactile-inset flex items-center gap-2 rounded-lg px-3.5 py-1.5 font-code text-xs text-[#5C6064]">
           <span>Lab 3D</span>
           <span className="opacity-40">/</span>
           <span className="font-semibold text-[#0E5A63]">
-            {isAnatomy ? 'Analisis Struktur & Asisten Cerdas' : 'Analisis Rumus & Asisten Cerdas'}
+            {isAnatomy ? 'Analisis Struktur & Asisten Praktikum' : 'Analisis Rumus & Asisten Praktikum'}
           </span>
         </div>
 
         <button
           type="button"
           onClick={() => setView('workspace')}
-          className="tactile-raised tactile-raised-interactive inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#0E5A63]"
+          className="tactile-raised tactile-raised-interactive inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#0E5A63]"
         >
-          <ArrowLeft className="h-4 w-4" strokeWidth={2} />
+          <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           <span>Kembali ke Kanvas 3D</span>
         </button>
       </div>
@@ -155,7 +155,7 @@ export function AnalysisCopilotPage() {
                         }`}
                       >
                         {isDone ? (
-                          <Check className="h-4 w-4" strokeWidth={2.5} />
+                          <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                         ) : (
                           <span className="font-code text-xs font-bold">{s.step}</span>
                         )}
@@ -229,7 +229,7 @@ export function AnalysisCopilotPage() {
                     {computedResult.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="tactile-raised flex flex-col gap-0.5 rounded-xl p-2.5"
+                        className="flex flex-col gap-0.5 rounded-xl bg-[#F6F3EC]/85 p-2.5"
                       >
                         <span className="font-code text-[10px] text-[#5C6064]">
                           {m.label}
@@ -254,7 +254,7 @@ export function AnalysisCopilotPage() {
 
           <div className="flex items-center justify-between pt-2 font-code text-[11px] text-[#5C6064]">
             <div className="flex items-center gap-1.5">
-              <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2} />
+              <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
               <span>{mod.categoryLabel}</span>
             </div>
             <span className="font-semibold text-[#0E5A63]">Status: Valid</span>

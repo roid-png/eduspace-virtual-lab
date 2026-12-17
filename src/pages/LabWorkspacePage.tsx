@@ -340,7 +340,7 @@ export function LabWorkspacePage() {
                         >
                           Pisah Semua
                         </button>
-                        <span className="text-[#5C6064]/40">·</span>
+                        <span className="text-[#5C6064]" aria-hidden="true">·</span>
                         <button
                           type="button"
                           onClick={() =>
@@ -708,26 +708,24 @@ export function LabWorkspacePage() {
             {/* Top Overlay Row: Stage Metadata Pills + Live Readout Callout (tidak bertabrakan di layar kecil) */}
             <div className="pointer-events-none absolute inset-x-2.5 top-2.5 z-20 flex flex-wrap items-start justify-between gap-2 sm:inset-x-3.5 sm:top-3.5">
               <div className="flex flex-wrap items-center gap-2">
-                <div className="tactile-raised flex items-center gap-1.5 rounded-full px-2.5 py-1 sm:px-3">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#0E5A63]" />
+                <div className="tactile-raised flex items-center gap-1.5 rounded-lg px-2.5 py-1 sm:px-3">
                   <span className="font-code text-[10px] font-medium text-[#23272A] sm:text-[11px]">
                     <span className="hidden sm:inline">Kamera </span>Isometrik
                     <span className="hidden sm:inline"> · Skala</span> 1:1
                   </span>
                 </div>
-                <div className="tactile-raised hidden rounded-full px-3 py-1 sm:flex">
+                <div className="tactile-raised hidden rounded-lg px-3 py-1 sm:flex">
                   <span className="font-code text-[11px] text-[#5C6064]">
                     {mod.constantBadge}
                   </span>
                 </div>
               </div>
 
-              <div className="tactile-raised flex max-w-full flex-col gap-0.5 rounded-2xl px-2.5 py-1.5 sm:px-3.5 sm:py-2">
+              <div className="tactile-raised flex max-w-full flex-col gap-0.5 rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2">
                 <div className="flex items-center gap-1.5 font-code text-[10px] font-bold text-[#23272A] sm:gap-2 sm:text-xs">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#0E5A63]" />
                   <span className="truncate">{computedResult.calloutPrimary}</span>
                 </div>
-                <span className="pl-3.5 font-code text-[10px] text-[#5C6064] sm:pl-4 sm:text-[11px]">
+                <span className="font-code text-[10px] text-[#5C6064] sm:text-[11px]">
                   {computedResult.calloutSecondary}
                 </span>
               </div>
@@ -774,9 +772,9 @@ export function LabWorkspacePage() {
                 type="button"
                 onClick={resetCameraView}
                 aria-label="Reset Sudut Pandang"
-                className="tactile-raised tactile-raised-interactive flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[#23272A] sm:px-3.5"
+                className="tactile-raised tactile-raised-interactive flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl px-3.5 text-[#23272A] sm:px-4"
               >
-                <Compass className="h-4 w-4 text-[#0E5A63]" strokeWidth={2} />
+                <Compass className="h-4 w-4 text-[#0E5A63]" strokeWidth={2} aria-hidden="true" />
                 <span className="font-code text-[11px] font-medium">
                   <span className="hidden sm:inline">Reset Sudut Pandang</span>
                   <span className="sm:hidden">Reset</span>
@@ -793,12 +791,9 @@ export function LabWorkspacePage() {
         >
           <div className="flex flex-col gap-4">
             <div className="flex flex-col">
-              <div className="flex items-center justify-between gap-2">
-                <h1 className="text-lg font-bold tracking-tight text-[#23272A]">
-                  {isAnatomy || isPlantCell ? 'Kontrol Eksplorasi 3D' : 'Variabel Simulasi'}
-                </h1>
-                <span className="h-2.5 w-2.5 rounded-full bg-[#0E5A63] shadow-[0_0_8px_rgba(14,90,99,0.35)]" />
-              </div>
+              <h1 className="text-lg font-bold tracking-tight text-[#23272A]">
+                {isAnatomy || isPlantCell ? 'Kontrol Eksplorasi 3D' : 'Variabel Simulasi'}
+              </h1>
               <p className="mt-0.5 text-xs text-[#5C6064]">{mod.title}</p>
             </div>
 
@@ -831,7 +826,7 @@ export function LabWorkspacePage() {
           >
             {isSimRunning ? (
               <>
-                <Pause className="h-4 w-4" strokeWidth={2} />
+                <Pause className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 <span>
                   {isAnatomy
                     ? 'Jeda Ritme Detak & Napas'
@@ -842,7 +837,7 @@ export function LabWorkspacePage() {
               </>
             ) : (
               <>
-                <Play className="h-4 w-4" strokeWidth={2} />
+                <Play className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 <span>
                   {isAnatomy
                     ? 'Putar Ritme Detak & Napas'

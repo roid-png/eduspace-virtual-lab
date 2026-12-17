@@ -1,5 +1,5 @@
-import { ArrowRight, ArrowUp } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowUp } from 'lucide-react';
+import { useId, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useLab } from '../../context/LabContext';
 import { MODULE_MAP } from '../../data/modules';
@@ -25,6 +25,7 @@ export function PersistentBottomBar() {
   } = useLab();
 
   const [query, setQuery] = useState('');
+  const quickQueryId = useId();
   const mod = MODULE_MAP[activeModuleId];
 
   const handleSubmit = async (e: FormEvent) => {
@@ -99,7 +100,7 @@ export function PersistentBottomBar() {
 
     return (
       <section
-        aria-label="Bar Data Rumus dan Asisten Cerdas"
+        aria-label="Bar Data Rumus dan Asisten Praktikum"
         className="no-print tactile-raised mx-auto mt-6 flex w-full max-w-[1440px] flex-col items-stretch gap-6 rounded-3xl p-5 lg:flex-row lg:p-6"
       >
         {/* Kiri: Data & Rumus Real-Time */}
@@ -139,22 +140,18 @@ export function PersistentBottomBar() {
         {/* Pemisah lembut */}
         <div className="hidden w-px bg-[#E3DED2] lg:block" />
 
-        {/* Kanan: Asisten Cerdas Observasi & Input */}
+        {/* Kanan: Asisten Praktikum Observasi & Input */}
         <div className="flex w-full flex-col justify-between gap-3 lg:w-1/2">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#0E5A63]" />
-              <span className="text-xs font-semibold tracking-wider text-[#23272A] uppercase">
-                Asisten Cerdas Laboratorium
-              </span>
-            </div>
+            <span className="text-xs font-semibold text-[#23272A]">
+              Asisten Praktikum
+            </span>
             <button
               type="button"
               onClick={() => setView('analysis')}
-              className="flex cursor-pointer items-center gap-1 font-code text-[11px] font-semibold text-[#0E5A63] hover:underline"
+              className="flex cursor-pointer items-center gap-1 font-code text-xs font-semibold text-[#0E5A63] hover:underline"
             >
-              <span>Buka Analisis & Dialog</span>
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+              <span>Buka Analisis &amp; Dialog</span>
             </button>
           </div>
 
@@ -164,22 +161,27 @@ export function PersistentBottomBar() {
 
           <form
             onSubmit={handleSubmit}
-            className="tactile-inset flex items-center justify-between gap-2 rounded-full p-1 pl-4"
+            className="tactile-inset flex items-center justify-between gap-2 rounded-xl p-1 pl-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#0E5A63]"
           >
+            <label htmlFor={quickQueryId} className="sr-only">
+              Tanya Asisten Praktikum
+            </label>
             <input
+              id={quickQueryId}
               type="text"
+              aria-label="Tanya Asisten Praktikum"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={`Tanya Asisten Cerdas mengenai ${mod.shortTitle}...`}
+              placeholder={`Tanya Asisten Praktikum mengenai ${mod.shortTitle}...`}
               className="w-full border-0 bg-transparent py-1.5 text-base text-[#23272A] placeholder:text-[#5C6064] focus:outline-none sm:text-sm"
             />
             <button
               type="submit"
-              aria-label="Kirim pertanyaan ke Asisten Cerdas"
+              aria-label="Kirim pertanyaan ke Asisten Praktikum"
               disabled={isCopilotLoading}
-              className="tactile-pill-cta flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full"
+              className="tactile-pill-cta flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full"
             >
-              <ArrowUp className="h-4 w-4" strokeWidth={2} />
+              <ArrowUp className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </button>
           </form>
         </div>
@@ -192,9 +194,8 @@ export function PersistentBottomBar() {
     return (
       <footer className="no-print mx-auto mt-6 flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-[#5C6064] sm:flex-row">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#0E5A63]" />
           <span className="font-code">
-            {mod.title} •{' '}
+            {mod.title} ·{' '}
             {activeModuleId === 'physics-inclined'
               ? 'Mode Rumus & Analisis Kinematika'
               : hasGeminiKey
@@ -205,9 +206,9 @@ export function PersistentBottomBar() {
         <button
           type="button"
           onClick={() => setView('worksheet')}
-          className="cursor-pointer font-semibold text-[#0E5A63] hover:underline"
+          className="min-h-[44px] cursor-pointer px-2 font-semibold text-[#0E5A63] hover:underline"
         >
-          Lanjut ke Lembar Kerja ({records.length} data) →
+          Lanjut ke Lembar Kerja ({records.length} data)
         </button>
       </footer>
     );
@@ -261,27 +262,24 @@ export function PersistentBottomBar() {
       className="no-print tactile-raised mx-auto mt-6 flex w-full max-w-6xl flex-col items-start justify-between gap-3 rounded-3xl p-5 sm:flex-row sm:items-center"
     >
       <div className="flex flex-col gap-1.5">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#0E5A63]" />
-          <span className="font-code text-sm font-bold text-[#23272A]">
-            {summaryHeadline}
-          </span>
-        </div>
-        <span className="tactile-inset w-fit rounded-full px-3 py-0.5 font-code text-xs text-[#5C6064]">
+        <span className="font-code text-sm font-bold text-[#23272A]">
+          {summaryHeadline}
+        </span>
+        <span className="tactile-inset w-fit rounded-lg px-3 py-0.5 font-code text-xs text-[#5C6064]">
           {records.length}{' '}
           {isAnatomySummary
             ? 'Observasi Anatomi'
             : isPlantCellSummary
               ? 'Observasi Sel Tumbuhan'
               : 'Percobaan Terkalibrasi'}{' '}
-          • Jenjang Sekolah Menengah Atas
+          · Jenjang Sekolah Menengah Atas
         </span>
       </div>
 
       <button
         type="button"
         onClick={() => setView('workspace')}
-        className="tactile-raised tactile-raised-interactive cursor-pointer rounded-full px-4 py-2 text-xs font-semibold text-[#0E5A63]"
+        className="tactile-raised tactile-raised-interactive min-h-[44px] cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold text-[#0E5A63]"
       >
         ← Kembali Eksplorasi 3D
       </button>

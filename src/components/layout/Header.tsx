@@ -34,19 +34,19 @@ export function Header() {
                 else if (view === 'workspace') setView('catalog');
                 else setView('workspace');
               }}
-              className="tactile-raised tactile-raised-interactive flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#23272A] md:hidden"
+              className="tactile-raised tactile-raised-interactive flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[#23272A] md:hidden"
             >
-              <ArrowLeft className="h-4 w-4" strokeWidth={2} />
+              <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </button>
           ) : null}
 
           <button
             type="button"
             onClick={() => setView('landing')}
-            className="flex min-h-[40px] cursor-pointer items-center gap-1.5 sm:gap-2 focus-visible:outline-2 focus-visible:outline-[#0E5A63]"
+            className="flex min-h-[44px] cursor-pointer items-center gap-1.5 sm:gap-2 focus-visible:outline-2 focus-visible:outline-[#0E5A63]"
           >
             <div className="tactile-inset flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#0E5A63] sm:h-9 sm:w-9">
-              <Box className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2} />
+              <Box className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />
             </div>
             <span className="text-base font-bold tracking-tight text-[#0E5A63] sm:text-lg">
               EDUSPACE
@@ -75,7 +75,7 @@ export function Header() {
         {isLabFlow ? (
           <nav
             aria-label="Navigasi Tahap Praktikum"
-            className="tactile-inset hidden items-center gap-1 rounded-full p-1 lg:flex"
+            className="tactile-inset hidden items-center gap-1 rounded-2xl p-1 lg:flex"
           >
             {(
               [
@@ -96,7 +96,7 @@ export function Header() {
                   key={item.id}
                   type="button"
                   onClick={() => setView(item.id)}
-                  className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap transition-all ${
+                  className={`min-h-[44px] cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all ${
                     active
                       ? 'bg-[#0E5A63] text-white shadow-[2px_2px_6px_rgba(14,90,99,0.25)]'
                       : 'text-[#5C6064] hover:text-[#23272A]'
@@ -113,13 +113,13 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {view === 'landing' ? (
             <>
-              <span className="tactile-inset hidden rounded-full px-3 py-1 font-code text-xs text-[#5C6064] md:inline-flex">
+              <span className="tactile-inset hidden rounded-lg px-3 py-1 font-code text-xs text-[#5C6064] md:inline-flex">
                 Jenjang Sekolah Menengah Atas
               </span>
               <button
                 type="button"
                 onClick={() => setView('catalog')}
-                className="tactile-pill-cta min-h-[38px] shrink-0 cursor-pointer rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap sm:px-5"
+                className="tactile-pill-cta min-h-[44px] shrink-0 cursor-pointer rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap sm:px-5"
               >
                 Masuk Lab
               </button>
@@ -131,11 +131,11 @@ export function Header() {
               <button
                 type="button"
                 onClick={recordCurrentExperiment}
-                className="tactile-raised tactile-raised-interactive flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-[#23272A] sm:px-3.5"
+                className="tactile-raised tactile-raised-interactive flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-[#23272A] sm:px-3.5"
               >
-                <NotebookPen className="h-3.5 w-3.5 text-[#0E5A63] sm:h-4 sm:w-4" strokeWidth={2} />
+                <NotebookPen className="h-3.5 w-3.5 text-[#0E5A63] sm:h-4 sm:w-4" strokeWidth={2} aria-hidden="true" />
                 <span className="hidden sm:inline">Catat Data</span>
-                <span className="tactile-inset rounded-full px-1.5 py-0.5 font-code text-[11px] text-[#0E5A63]">
+                <span className="tactile-inset rounded-md px-1.5 py-0.5 font-code text-[11px] text-[#0E5A63]">
                   {records.length}
                 </span>
               </button>
@@ -146,9 +146,9 @@ export function Header() {
                   aria-label="Reset Simulasi"
                   title="Reset Parameter Simulasi"
                   onClick={resetActiveModule}
-                  className="tactile-raised tactile-raised-interactive flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#5C6064] hover:text-[#23272A]"
+                  className="tactile-raised tactile-raised-interactive flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-[#5C6064] hover:text-[#23272A]"
                 >
-                  <RotateCcw className="h-4 w-4" strokeWidth={2} />
+                  <RotateCcw className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 </button>
               ) : null}
             </>
@@ -178,7 +178,7 @@ export function Header() {
                 key={item.id}
                 type="button"
                 onClick={() => setView(item.id)}
-                className={`min-h-[34px] flex-1 cursor-pointer rounded-full px-2 py-1.5 text-center text-[11px] font-semibold whitespace-nowrap transition-all ${
+                className={`min-h-[44px] flex-1 cursor-pointer rounded-xl px-2 py-2 text-center text-[11px] font-semibold whitespace-nowrap transition-all ${
                   active
                     ? 'bg-[#0E5A63] text-white shadow-[2px_2px_6px_rgba(14,90,99,0.25)]'
                     : 'tactile-inset text-[#5C6064]'
