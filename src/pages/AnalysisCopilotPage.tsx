@@ -123,79 +123,80 @@ export function AnalysisCopilotPage() {
         </button>
       </div>
 
-      {/* Main 2-Column Layout: 45% Left (Formula & Chart) + 55% Right (Full AI Co-Pilot) */}
-      <div className="flex flex-col items-stretch gap-6 lg:flex-row">
-        {/* KOLOM KIRI (45%) */}
+      {/* Tata Letak Vertikal Rapi: Penjelasan & Materi di Atas (2 Kolom), Asisten Praktikum Full-Width di Bawah */}
+      <div className="flex flex-col gap-6">
+        {/* BAGIAN ATAS: Penjelasan Struktur & Alur / Persamaan */}
         <TactileCard
           variant="raised"
-          className="flex w-full flex-col justify-between gap-5 rounded-3xl p-5 lg:w-[45%] lg:p-6"
+          className="flex w-full flex-col gap-5 rounded-3xl p-5 lg:p-6"
         >
           <div className="flex flex-col gap-5">
-            {/* 4-Step Guided Task Tracker */}
-            <div className="flex flex-col gap-2">
-              <div className="relative flex items-center justify-between px-1">
-                <div className="absolute right-6 left-6 top-4 z-0 h-[2px] bg-[#E3DED2]" />
-                {mod.guidedSteps.map((s) => {
-                  const isDone = s.step < activeGuidedStep;
-                  const isActive = s.step === activeGuidedStep;
-                  return (
-                    <button
-                      key={s.step}
-                      type="button"
-                      onClick={() => setActiveGuidedStep(s.step)}
-                      className="relative z-10 flex cursor-pointer flex-col items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[#0E5A63]"
-                    >
-                      <div
-                        className={`flex h-8 w-8 items-center justify-center rounded-full transition-all ${
-                          isActive
-                            ? 'bg-[#0E5A63] text-white shadow-[3px_3px_8px_rgba(14,90,99,0.3)]'
-                            : isDone
-                              ? 'tactile-inset text-[#0E5A63]'
-                              : 'tactile-raised text-[#5C6064]'
-                        }`}
-                      >
-                        {isDone ? (
-                          <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                        ) : (
-                          <span className="font-code text-xs font-bold">{s.step}</span>
-                        )}
-                      </div>
-                      <span
-                        className={`text-center text-[11px] ${
-                          isActive
-                            ? 'font-bold text-[#0E5A63]'
-                            : 'font-medium text-[#5C6064]'
-                        }`}
-                      >
-                        {s.shortLabel}
-                      </span>
-                    </button>
-                  );
-                })}
+            {/* Header & 4-Step Guided Task Tracker */}
+            <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <h1 className="text-lg font-bold tracking-tight text-[#23272A] sm:text-xl">
+                  {isAnatomy
+                    ? 'Analisis Struktur & Alur Fisiologis'
+                    : 'Analisis Persamaan & Data'}
+                </h1>
+                <p className="mt-1 text-xs leading-relaxed text-[#5C6064] sm:text-sm">
+                  {isAnatomy
+                    ? `Eksplorasi fungsi bagian dalam dan alur sirkulasi pada modul ${mod.title}.`
+                    : `Kalkulasi eksak untuk modul ${mod.title} berdasarkan slider saat ini.`}
+                </p>
               </div>
 
-              {activeStepDef ? (
-                <div className="tactile-inset rounded-xl px-3.5 py-2 text-xs text-[#23272A]">
-                  <span className="font-semibold text-[#0E5A63]">
-                    Panduan Langkah {activeStepDef.step}:{' '}
-                  </span>
-                  {activeStepDef.instruction}
+              <div className="flex flex-col gap-2 lg:col-span-7">
+                <div className="relative flex items-center justify-between px-1">
+                  <div className="absolute right-6 left-6 top-4 z-0 h-[2px] bg-[#E3DED2]" />
+                  {mod.guidedSteps.map((s) => {
+                    const isDone = s.step < activeGuidedStep;
+                    const isActive = s.step === activeGuidedStep;
+                    return (
+                      <button
+                        key={s.step}
+                        type="button"
+                        onClick={() => setActiveGuidedStep(s.step)}
+                        className="relative z-10 flex cursor-pointer flex-col items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[#0E5A63]"
+                      >
+                        <div
+                          className={`flex h-8 w-8 items-center justify-center rounded-full transition-all ${
+                            isActive
+                              ? 'bg-[#0E5A63] text-white shadow-[3px_3px_8px_rgba(14,90,99,0.3)]'
+                              : isDone
+                                ? 'tactile-inset text-[#0E5A63]'
+                                : 'tactile-raised text-[#5C6064]'
+                          }`}
+                        >
+                          {isDone ? (
+                            <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                          ) : (
+                            <span className="font-code text-xs font-bold">{s.step}</span>
+                          )}
+                        </div>
+                        <span
+                          className={`text-center text-[11px] ${
+                            isActive
+                              ? 'font-bold text-[#0E5A63]'
+                              : 'font-medium text-[#5C6064]'
+                          }`}
+                        >
+                          {s.shortLabel}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
-              ) : null}
-            </div>
 
-            {/* Section Heading */}
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-[#23272A]">
-                {isAnatomy
-                  ? 'Analisis Struktur & Alur Fisiologis'
-                  : 'Analisis Persamaan & Data'}
-              </h1>
-              <p className="mt-0.5 text-xs text-[#5C6064]">
-                {isAnatomy
-                  ? `Eksplorasi fungsi bagian dalam dan alur sirkulasi pada modul ${mod.title}.`
-                  : `Kalkulasi eksak untuk modul ${mod.title} berdasarkan slider saat ini.`}
-              </p>
+                {activeStepDef ? (
+                  <div className="tactile-inset rounded-xl px-3.5 py-2 text-xs text-[#23272A]">
+                    <span className="font-semibold text-[#0E5A63]">
+                      Panduan Langkah {activeStepDef.step}:{' '}
+                    </span>
+                    {activeStepDef.instruction}
+                  </div>
+                ) : null}
+              </div>
             </div>
 
             {isAnatomy ? (
@@ -261,7 +262,7 @@ export function AnalysisCopilotPage() {
           </div>
         </TactileCard>
 
-        {/* KOLOM KANAN (55%): Panel Dialog Penuh AI Co-Pilot */}
+        {/* BAGIAN BAWAH (Full-Width): Panel Dialog Asisten Praktikum */}
         <CopilotChatPanel
           mod={mod}
           computedResult={computedResult}
@@ -270,6 +271,7 @@ export function AnalysisCopilotPage() {
           hasGeminiKey={hasGeminiKey}
           onSendMessage={sendCopilotMessage}
           isAnatomy={isAnatomy}
+          className="w-full"
         />
       </div>
     </div>

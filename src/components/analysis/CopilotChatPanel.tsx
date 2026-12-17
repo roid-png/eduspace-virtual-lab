@@ -33,7 +33,7 @@ export function CopilotChatPanel({
   isAnatomy = false,
   quickActionsOverride,
   placeholder,
-  className = 'min-h-[420px] w-full lg:min-h-[560px] lg:w-[55%]',
+  className = 'w-full',
 }: CopilotChatPanelProps) {
   const [input, setInput] = useState('');
   const inputId = useId();
@@ -62,7 +62,7 @@ export function CopilotChatPanel({
   return (
     <TactileCard
       variant="raised"
-      className={`flex flex-col justify-between rounded-3xl p-4 sm:p-5 lg:p-6 ${className}`}
+      className={`flex flex-col gap-4 rounded-3xl p-4 sm:p-5 lg:p-6 ${className}`}
     >
       {/* Header Asisten Praktikum + Context Chip */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
@@ -89,7 +89,7 @@ export function CopilotChatPanel({
       {/* Chat Area */}
       <div
         ref={chatContainerRef}
-        className="flex max-h-[420px] flex-1 flex-col gap-4 overflow-y-auto py-3 pr-1"
+        className="flex min-h-[220px] max-h-[420px] flex-1 flex-col gap-4 overflow-y-auto py-2 pr-1"
       >
         {chatMessages.map((msg) => {
           const isStudent = msg.role === 'student';

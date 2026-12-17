@@ -86,16 +86,25 @@ export function PlantCellAnalysisView({
         </button>
       </div>
 
-      {/* Main 2-Column Layout: 48% Left (Pure Observation & Detailed Organelle Info) + 52% Right (AI Co-Pilot Real-Time) */}
-      <div className="flex flex-col items-stretch gap-6 lg:flex-row">
-        {/* KOLOM KIRI: Murni Hasil Pengamatan & Penjelasan Rinci Tiap Organel (Tanpa Grafik / Perhitungan) */}
+      {/* Tata Letak Vertikal Rapi: Penjelasan Organel & Efek Cahaya di Atas (2 Kolom), Asisten Praktikum Full-Width di Bawah */}
+      <div className="flex flex-col gap-6">
+        {/* BAGIAN ATAS: Hasil Pengamatan & Penjelasan Rinci Tiap Organel */}
         <TactileCard
           variant="raised"
-          className="flex w-full flex-col justify-between gap-5 rounded-3xl p-5 lg:w-[48%] lg:p-6"
+          className="flex w-full flex-col gap-5 rounded-3xl p-5 lg:p-6"
         >
-          <div className="flex flex-col gap-4">
-            {/* 4-Step Guided Task Tracker */}
-            <div className="flex flex-col gap-2">
+          {/* Header & 4-Step Guided Task Tracker */}
+          <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h1 className="text-lg font-bold tracking-tight text-[#23272A] sm:text-xl">
+                Hasil Pengamatan &amp; Penjelasan Organel Sel
+              </h1>
+              <p className="mt-1 text-xs leading-relaxed text-[#5C6064] sm:text-sm">
+                Uraian struktur, fungsi fisiologis, dan pengaruh cahaya pada Sel Tumbuhan.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-2 lg:col-span-7">
               <div className="relative flex items-center justify-between px-1">
                 <div className="absolute right-6 left-6 top-4 z-0 h-[2px] bg-[#E3DED2]" />
                 {mod.guidedSteps.map((s) => {
@@ -118,7 +127,7 @@ export function PlantCellAnalysisView({
                         }`}
                       >
                         {isDone ? (
-                          <Check className="h-4 w-4" strokeWidth={2.5} />
+                          <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                         ) : (
                           <span className="font-code text-xs font-bold">{s.step}</span>
                         )}
@@ -146,19 +155,12 @@ export function PlantCellAnalysisView({
                 </div>
               ) : null}
             </div>
+          </div>
 
-            {/* Section Heading */}
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-[#23272A]">
-                Hasil Pengamatan &amp; Penjelasan Organel Sel
-              </h1>
-              <p className="mt-0.5 text-xs text-[#5C6064]">
-                Uraian struktur, fungsi fisiologis, dan pengaruh cahaya pada Sel Tumbuhan (tanpa grafik maupun perhitungan).
-              </p>
-            </div>
-
+          {/* 2 Kolom Seimbang: Kiri Detail Organel, Kanan Efek Cahaya & Pemilih Organel */}
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
             {/* 1. Detail Organel yang Sedang Diamati */}
-            <TactileCard variant="inset" className="flex flex-col gap-3 rounded-2xl p-4">
+            <TactileCard variant="inset" className="flex flex-col gap-3 rounded-2xl p-4 lg:col-span-7">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <span className="font-code text-[10.5px] font-semibold tracking-wider text-[#0E5A63] uppercase">
@@ -226,8 +228,10 @@ export function PlantCellAnalysisView({
               </div>
             </TactileCard>
 
-            {/* 2. Dampak Keseluruhan Kondisi Cahaya pada Sel Tumbuhan */}
-            <TactileCard variant="inset" className="flex flex-col gap-3 rounded-2xl p-4">
+            {/* Kolom Kanan: Efek Cahaya + Daftar Organel */}
+            <div className="flex flex-col gap-4 lg:col-span-5">
+              {/* 2. Dampak Keseluruhan Kondisi Cahaya pada Sel Tumbuhan */}
+              <TactileCard variant="inset" className="flex flex-col gap-3 rounded-2xl p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-code text-[11px] font-semibold tracking-wider text-[#5C6064] uppercase">
                   Efek Kondisi Cahaya pada Sel Tumbuhan
@@ -296,18 +300,19 @@ export function PlantCellAnalysisView({
                 })}
               </div>
             </div>
+            </div>
           </div>
 
           <div className="flex items-center justify-between pt-1 font-code text-[11px] text-[#5C6064]">
             <div className="flex items-center gap-1.5">
-              <Microscope className="h-3.5 w-3.5" strokeWidth={2} />
+              <Microscope className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
               <span>{mod.categoryLabel}</span>
             </div>
             <span className="font-semibold text-[#0E5A63]">Observasi Kualitatif</span>
           </div>
         </TactileCard>
 
-        {/* KOLOM KANAN: Asisten Cerdas Khusus Sel Tumbuhan Real-Time */}
+        {/* BAGIAN BAWAH (Full-Width): Asisten Praktikum Khusus Sel Tumbuhan Real-Time */}
         <CopilotChatPanel
           mod={mod}
           computedResult={computedResult}
@@ -318,7 +323,7 @@ export function PlantCellAnalysisView({
           isAnatomy
           quickActionsOverride={dynamicQuickActions}
           placeholder="Tanya Asisten Praktikum tentang nukleus, kloroplas, vakuola, efek cahaya gelap/terang, atau bagian sel lain..."
-          className="min-h-[420px] w-full lg:min-h-[600px] lg:w-[52%]"
+          className="w-full"
         />
       </div>
     </div>
